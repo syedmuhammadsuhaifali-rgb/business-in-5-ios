@@ -32,6 +32,7 @@ jobs:
             -configuration Release \
             -archivePath "$PWD/build/BusinessIn5.xcarchive" \
             -destination "generic/platform=iOS" \
+            DEVELOPMENT_TEAM="ADPKLSZ2F3" \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Export and Upload to App Store Connect / TestFlight
@@ -39,17 +40,19 @@ jobs:
           ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
           KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
         run: |
-          cat << EOF > exportOptions.plist
+          cat << 'EOF' > exportOptions.plist
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
             <key>method</key>
-            <string>app-store</string>
+            <string>app-store-connect</string>
             <key>destination</key>
             <string>upload</string>
             <key>signingStyle</key>
             <string>automatic</string>
+            <key>teamID</key>
+            <string>ADPKLSZ2F3</string>
             <key>manageAppVersionAndBuildNumber</key>
             <true/>
           </dict>
